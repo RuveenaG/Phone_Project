@@ -1,0 +1,40 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<section class="auth-page py-5">
+  <div class="container auth-shell">
+    <div class="auth-card">
+      <div class="auth-card__header">
+        <p class="auth-eyebrow">Create account</p>
+        <h1 class="auth-title">Sign up for Phone Shop</h1>
+        <p class="auth-subtitle">Create your account to browse products and manage your orders.</p>
+      </div>
+
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">
+            {{ form.non_field_errors }}
+          </div>
+        {% endif %}
+
+        {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label auth-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}
+              <div class="form-text auth-help">{{ field.help_text }}</div>
+            {% endif %}
+            {% for error in field.errors %}
+              <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-dark auth-submit">Create account</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

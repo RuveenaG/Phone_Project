@@ -1,0 +1,16 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<section class="auth-page py-5">
+  <div class="container auth-shell">
+    <div class="auth-card">
+      <div class="auth-card__header">
+        <p class="auth-eyebrow">Your account</p>
+        <h1 class="auth-title">{{ request.user.username }}</h1>
+        <p class="auth-subtitle">{{ request.user.email }}</p>
+      </div>
+      <p class="mb-0">Profile details are ready to update.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
