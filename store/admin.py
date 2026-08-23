@@ -1,7 +1,7 @@
 """Admin configuration for the app01 app."""
 
 from django.contrib import admin
-from .models import Category, Profile, Product,Order,OrderProduct
+from .models import Category, Profile, Product,Order,OrderProduct,CartItem 
 
 
 # Register your models here.
@@ -10,3 +10,4 @@ admin.site.register(Profile)
 admin.site.register(Product)
 admin.site.register(Order)
 admin.site.register(OrderProduct)
+admin.site.register(CartItem)
